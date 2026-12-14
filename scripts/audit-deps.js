@@ -66,6 +66,18 @@ const OVERRIDES = Object.freeze([
       "github-actionlint asks ^0.5.16, and every 0.5.x release " +
       "carries high advisories that 0.6.1 fixes.",
   },
+  {
+    name: "ethers",
+    reason:
+      "ethers 6.17.0 pins ws 8.21.0, which carries a high advisory " +
+      "that ws 8.23.0 fixes.",
+  },
+  {
+    name: "github-actionlint",
+    reason:
+      "github-actionlint asks tar ^7.4.0, and every 7.x release " +
+      "carries high advisories that tar 8.0.2 fixes.",
+  },
 ]);
 
 /**
