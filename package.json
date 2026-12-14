@@ -69,7 +69,13 @@
     "stylelint-config-standard": "^40.0.0"
   },
   "overrides": {
-    "adm-zip": "^0.6.0"
+    "adm-zip": "^0.6.0",
+    "ethers": {
+      "ws": "^8.23.0"
+    },
+    "github-actionlint": {
+      "tar": "^8.0.2"
+    }
   },
   "lint-staged": {
     "*.js": "prettier --write"
