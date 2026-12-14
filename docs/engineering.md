@@ -6,6 +6,7 @@
   - [npm scripts](#npm-scripts)
   - [The `hexleague` CLI](#the-hexleague-cli)
 - [The check pipeline](#the-check-pipeline)
+- [npm 12](#npm-12)
 - [The cache (`data/<chain>/`)](#the-cache-datachain)
 - [Crash safety and recovery](#crash-safety-and-recovery)
 - [Seeding the cache (distributing a snapshot)](#seeding-the-cache-distributing-a-snapshot)
@@ -182,6 +183,33 @@ markdownlint, Prettier JSON/YAML, actionlint, the three security audits, and
 `node --test` with coverage), writes `test/report-artifacts/summary.md`, and
 exits non-zero on any failure or coverage below 80%. It moves `data/` and `out/`
 aside during the test run and restores them in a `finally`.
+
+## npm 12
+
+The repo is built with npm 12, whose defaults limit what an install fetches and
+runs. It fetches no dependency from git or from a url (`allow-git` and
+`allow-remote` are `none`); every dependency of this repo comes from the npm
+registry. And it runs no dependency's install script unless `allowScripts`, in
+`package.json`, allows it. `npm install-scripts ls` lists each installed package
+whose script `allowScripts` does not name. Such a script is allowed
+(`npm install-scripts approve <package>`) only when the repo needs what it does,
+and refused (`npm install-scripts deny <package>`) otherwise.
+
+One installed package has an install script: vue-demi, which comes with
+`@scalar/api-reference`, the package that renders the API reference
+([HTTP API](#http-api)), through its own dependencies. Its `postinstall` copies
+vue-demi's files for the installed version of Vue (2, 2.7 or 3) over its
+default ones. `allowScripts` refuses it (`"vue-demi": false`): vue-demi's
+default files are those for Vue 3, the version installed, and the repo loads no
+part of vue-demi, since `npm run api-doc` serves Scalar's prebuilt browser
+bundle.
+
+npm 12 runs on Node 22 from 22.22.2, on Node 24 from 24.15, and on Node 26 and
+later, as its `engines` says. Node 22 comes with npm 10, and Node 24 and 26 with
+npm 11, so a working copy installs npm 12 over it once, as the README's
+[Development](../README.md#development) install does. Each job of CI that runs
+npm installs it after setting up Node: the major version `NPM_VERSION` names at
+the top of its workflow.
 
 ## The cache (`data/<chain>/`)
 
