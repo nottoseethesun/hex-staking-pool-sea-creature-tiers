@@ -29,6 +29,8 @@ Companion guides:
 - **Runtime:** Node.js >= 22, vanilla **JavaScript (CommonJS)** — no framework,
   no build step for the server. (The spec's TypeScript/Vitest/viem wording is a
   stylistic default; this repo's conventions take precedence.)
+- **npm:** 12, which a working copy and each CI job install over the npm Node
+  comes with ([docs/engineering.md](docs/engineering.md#npm-12)).
 - **RPC:** ethers v6 (`JsonRpcProvider`, `client.send()` for `trace_filter`).
 - **CLI:** Node built-in `node:util` `parseArgs` (no commander/yargs).
 - **Core API:** `src/hexleague.js`, one facade (`update`/`stop`/`whereami`) the

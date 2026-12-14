@@ -15,6 +15,11 @@ on:
 permissions:
   contents: read
 
+env:
+  # The major version of npm the job installs over the one its Node
+  # bundles, as ci.yml does.
+  NPM_VERSION: "12"
+
 jobs:
   dependency-audit:
     name: Dependency CVEs (scheduled)
@@ -25,5 +30,6 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+      - run: npm install --global "npm@${NPM_VERSION}"
       - run: npm ci
       - run: npm run audit:deps

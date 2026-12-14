@@ -102,9 +102,13 @@ npm ci        # install exact pinned dependencies
 
 ### Development
 
+A working copy is built with npm 12; [npm 12](docs/engineering.md#npm-12)
+says which versions of Node it runs on.
+
 ```bash
 git clone https://github.com/nottoseethesun/hex-staking-pool-sea-creature-tiers.git
 cd hex-staking-pool-sea-creature-tiers
+npm install --global npm@12   # npm 12, over the npm Node comes with, once
 npm install
 cp .env.example .env   # optional
 ```

@@ -10,6 +10,12 @@ on:
 permissions:
   contents: read
 
+env:
+  # The major version of npm each job installs over the one its Node
+  # bundles: the one value here that changes when the repo moves to a
+  # newer npm.
+  NPM_VERSION: "12"
+
 jobs:
   check:
     name: Lint + Test (Node ${{ matrix.node }})
@@ -24,6 +30,8 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           cache: npm
+      - name: Install npm ${{ env.NPM_VERSION }}
+        run: npm install --global "npm@${NPM_VERSION}"
       - run: npm ci
       - run: npm run check
       - name: Append check summary to job summary
