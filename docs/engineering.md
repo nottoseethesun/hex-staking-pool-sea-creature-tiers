@@ -61,7 +61,7 @@ Lint & format:
 
 | Command | Purpose |
 | --- | --- |
-| `npm run lint` | Every linter (ESLint, Stylelint, html-validate, markdownlint, Prettier, actionlint). |
+| `npm run lint` | Every linter (ESLint, Stylelint, html-validate, markdownlint, Prettier, actionlint, zizmor). |
 | `npm run lint:html` | Just html-validate on `public/*.html`. |
 | `npm run lint:fix` | Auto-fix what the linters can, in place. |
 | `npm run format` | Prettier `--write` the JS sources. |
@@ -80,7 +80,8 @@ Security audits:
 
 | Command | Purpose |
 | --- | --- |
-| `npm run audit:deps` | `scripts/audit-deps.js`: `npm audit`, failing on high/critical except the advisories on its `ALLOWED` list, and on any `package.json` override that no longer keeps one out. |
+| `npm run audit:deps` | `scripts/audit-deps.js`: `npm audit`, failing on high/critical except the advisories on its `ALLOWED` list, and on any `package.json` override that no longer keeps one out; then `npm run audit:zizmor`. |
+| `npm run audit:zizmor` | `run-zizmor --check`: download every archive of zizmor's release and check it, and the program in it, against the SHA-256 crypto-price-fetchers pins, running nothing ([The check pipeline](#the-check-pipeline)). |
 | `npm run audit:security` | Security-focused ESLint (`eslint-security.config.js`). |
 | `npm run audit:secrets` | secretlint scan for committed secrets. |
 | `npm run knip` | Report unused files, dependencies, and exports. |
@@ -179,10 +180,24 @@ them as generic, key-free nodes and add a trace-capable archive RPC for tracing.
 ## The check pipeline
 
 `scripts/check.js` runs every gate (ESLint, Stylelint, html-validate,
-markdownlint, Prettier JSON/YAML, actionlint, the three security audits, and
-`node --test` with coverage), writes `test/report-artifacts/summary.md`, and
+markdownlint, Prettier JSON/YAML, actionlint, zizmor, the three security audits,
+and `node --test` with coverage), writes `test/report-artifacts/summary.md`, and
 exits non-zero on any failure or coverage below 80%. It moves `data/` and `out/`
 aside during the test run and restores them in a `finally`.
+
+zizmor checks the GitHub Actions workflows for security problems, such as an
+action named by a tag, which its owner can move to other code, rather than by its
+commit. Each finding has a severity: informational, low, medium or high. The
+gate runs zizmor through `run-zizmor`, a bin of crypto-price-fetchers: the npm
+package of the code the maintainer's projects share, installed here as a
+development package for that bin alone. `run-zizmor` downloads zizmor from its
+official release into `node_modules/.cache/zizmor/` at its first run, refuses an
+archive or a program whose SHA-256 is not the one it pins, and runs zizmor with
+`--offline`, so zizmor asks GitHub nothing and leaves out the audits that would
+ask. The lint runs `run-zizmor --min-severity high .`, so a finding of high
+severity fails it and one of lower severity does not. The dependency audit runs
+`npm run audit:zizmor`, `run-zizmor --check`, which downloads every archive of
+the release and checks each, and the program in it, running nothing.
 
 ## npm 12
 
@@ -209,7 +224,9 @@ later, as its `engines` says. Node 22 comes with npm 10, and Node 24 and 26 with
 npm 11, so a working copy installs npm 12 over it once, as the README's
 [Development](../README.md#development) install does. Each job of CI that runs
 npm installs it after setting up Node: the major version `NPM_VERSION` names at
-the top of its workflow.
+the top of its workflow. zizmor ([The check pipeline](#the-check-pipeline))
+reports that step as a package installed outside a lockfile (`adhoc-packages`),
+of low severity.
 
 ## The cache (`data/<chain>/`)
 

@@ -5,8 +5,9 @@ Keep the GitHub remote always green.
 ## The gate
 
 `npm run check` (and CI `ci.yml`, Node 22/24 matrix) must pass: ESLint,
-Stylelint, html-validate, markdownlint, Prettier (JSON + YAML), actionlint, the
-three security audits, and the tests with an 80% line-coverage floor.
+Stylelint, html-validate, markdownlint, Prettier (JSON + YAML), actionlint,
+zizmor (failing on a finding of high severity), the three security audits, and
+the tests with an 80% line-coverage floor.
 `security-audit.yml` runs the three audits as separate jobs, and
 `security-audit-production.yml` re-runs the dependency audit daily. Both are
 paused while the project is inactive: their automatic triggers are commented
