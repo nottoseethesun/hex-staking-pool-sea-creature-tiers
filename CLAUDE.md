@@ -40,7 +40,9 @@ Companion guides:
 - **Dashboard:** native browser ES modules (`public/dashboard-*.js`), no bundler.
 - **Tests:** Node built-in `node:test` + `node:assert/strict`.
 - **Lint/format:** ESLint v10 flat config, Prettier, Stylelint, html-validate,
-  markdownlint, secretlint, and github-actionlint.
+  markdownlint, secretlint, github-actionlint, and zizmor, run by
+  crypto-price-fetchers' bin `run-zizmor`
+  ([docs/engineering.md](docs/engineering.md#the-check-pipeline)).
 - **CI:** GitHub Actions (`ci.yml` Node 22/24 matrix). The security audit
   workflows (`security-audit.yml`, the daily `security-audit-production.yml`)
   are paused while the project is inactive and run only when started by hand.
@@ -87,7 +89,7 @@ npm run oa       # OA funding cluster (needs --chain; --rebuild to reset)
 npm run report   # reads data/, writes out/ (summary.json, report.md, CSVs)
 npm start        # local read-only dashboard at http://127.0.0.1:3693
 npm stop         # stop the dashboard server (SIGTERM via its PID file)
-npm run lint     # ESLint + Stylelint + html-validate + markdownlint + prettier + actionlint
+npm run lint     # ESLint + Stylelint + html-validate + markdownlint + prettier + actionlint + zizmor
 npm test         # node --test
 npm run check    # the full gate (lint + audits + tests + >=80% coverage)
 ```

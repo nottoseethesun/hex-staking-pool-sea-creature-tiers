@@ -2,11 +2,11 @@
  * @file scripts/check.js
  * @description The umbrella quality gate (run by `npm run check` and CI). It
  * runs every gate — ESLint, Stylelint, html-validate, markdownlint, Prettier
- * (JSON + YAML), actionlint, the three security audits (deps / security-lint /
- * secrets), and the test suite with coverage — capturing each tool's output
- * under test/report-artifacts/, writing a Markdown summary (surfaced in the CI
- * job summary), and exiting non-zero if any gate fails or line coverage falls
- * below the minimum.
+ * (JSON + YAML), actionlint, zizmor, the three security audits (deps, with the
+ * check of zizmor's release / security-lint / secrets), and the test suite
+ * with coverage — capturing each tool's output under test/report-artifacts/,
+ * writing a Markdown summary (surfaced in the CI job summary), and exiting
+ * non-zero if any gate fails or line coverage falls below the minimum.
  *
  * The immutable stake/OA cache (data/) and report outputs (out/) are moved
  * aside for the duration of the test run and restored afterwards (try/finally),
@@ -177,10 +177,22 @@ function lintSteps() {
       args: workflows,
     },
     {
+      id: "zizmor",
+      label: "zizmor",
+      cmd: binPath("run-zizmor"),
+      args: ["--min-severity", "high", "."],
+    },
+    {
       id: "audit-deps",
       label: "Dependency audit",
       cmd: "node",
       args: ["scripts/audit-deps.js"],
+    },
+    {
+      id: "audit-zizmor",
+      label: "zizmor release check",
+      cmd: binPath("run-zizmor"),
+      args: ["--check"],
     },
     {
       id: "audit-security",

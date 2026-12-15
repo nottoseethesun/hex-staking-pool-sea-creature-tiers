@@ -15,7 +15,10 @@ inactive and run only when started by hand. The three layers:
   `npm audit --json` and fails on every high or critical advisory except the
   entries in its `ALLOWED` list, and on any `package.json` override that no
   longer keeps one out. It fails closed when `npm audit` cannot produce a
-  report.
+  report. It then runs `npm run audit:zizmor`, which checks every archive of
+  zizmor's release, and the program in it, against the SHA-256
+  crypto-price-fetchers pins
+  ([The check pipeline](../engineering.md#the-check-pipeline)).
 - **Security lint** — `npm run audit:security` (eslint-plugin-security +
   eslint-plugin-no-secrets + the custom `hexleague` rules).
 - **Secret scan** — `npm run audit:secrets` (secretlint, recommend preset).
@@ -30,6 +33,9 @@ inactive and run only when started by hand. The three layers:
   program-owned keys — chain names, league ids — never untrusted input).
 - Even though no keys are handled, `no-secret-logging` is kept as defence in
   depth so a future change can never start logging a secret.
+- The lint checks the GitHub Actions workflows with zizmor, failing on a finding
+  of high severity only
+  ([The check pipeline](../engineering.md#the-check-pipeline)).
 - Triage: high/critical CVEs are fixed immediately (update, replace, or document
   and monitor if there is no fix); lower severities are assessed for reachability.
 - "Document and monitor" means an `ALLOWED` entry in `scripts/audit-deps.js`:

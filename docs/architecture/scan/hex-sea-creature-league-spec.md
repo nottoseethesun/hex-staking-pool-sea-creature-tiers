@@ -124,7 +124,8 @@ Read functions used: `globalInfo()`, `currentDay()`, `stakeCount(address)`,
   ```
 
 - Lint/format: ESLint v10 flat config + Prettier + Stylelint + html-validate +
-  markdownlint + secretlint + github-actionlint. `npm run check` must pass clean.
+  markdownlint + secretlint + github-actionlint + zizmor. `npm run check` must
+  pass clean.
 - Tests: Node built-in `node:test` + `node:assert/strict`, fixture-based, with a
   line-coverage floor of 80%.
 - **Caching / resume is mandatory and immutable.** Long scans persist progress

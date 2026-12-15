@@ -188,7 +188,7 @@ the HTTP API, see **[docs/server.md](docs/server.md)**.
 ## Lint & Test
 
 ```bash
-npm run lint     # ESLint + Stylelint + html-validate + markdownlint + prettier + actionlint
+npm run lint     # ESLint + Stylelint + html-validate + markdownlint + prettier + actionlint + zizmor
 npm test         # node --test
 npm run check    # the full gate (lint + security audits + tests + coverage)
 ```
@@ -200,7 +200,8 @@ npm run check    # the full gate (lint + security audits + tests + coverage)
 This tool is **read-only**. It never holds a private key, never custodies funds,
 and never sends a transaction, so the wallet/fund-safety attack surface simply
 does not exist here. Supply-chain hygiene is still enforced: `npm run check`
-(and CI) run dependency-CVE, security-lint, and secret-scan audits. See
+(and CI) run dependency-CVE, security-lint, and secret-scan audits, and check
+the GitHub Actions workflows with zizmor. See
 [docs/claude/CLAUDE-SECURITY.md](docs/claude/CLAUDE-SECURITY.md).
 
 ---
